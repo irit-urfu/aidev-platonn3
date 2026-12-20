@@ -1,0 +1,230 @@
+Исходная ревизия 0cff546, ретроспективный запуск после реализации.
+$ cd frontend && npm run typecheck
+
+> travelmate-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+exit_code=0
+$ cd frontend && npm test
+
+> travelmate-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /private<baseline>/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  20:41:40
+   Duration  657ms (environment 76%, transform 11%, tests 7%, import 5%, worker 1%)
+
+exit_code=0
+$ cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-DYZbf_WH.js   236.63 kB │ gzip: 73.46 kB
+
+✓ built in 82ms
+exit_code=0
+$ cd frontend && npm run lint
+
+> travelmate-frontend@0.1.0 lint
+> eslint . && prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit_code=0
+$ make dev
+backend/.venv/bin/python scripts/dev.py
+Traceback (most recent call last):
+  File "/private<baseline>/scripts/dev.py", line 9, in <module>
+    with local_server(
+         ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/private<baseline>/scripts/local_runtime.py", line 33, in local_server
+    listener = reserve_listener(
+               ^^^^^^^^^^^^^^^^^
+  File "/private<baseline>/scripts/local_runtime.py", line 21, in reserve_listener
+    listener.bind(("127.0.0.1", port))
+PermissionError: [Errno 1] Operation not permitted
+make: *** [dev] Error 1
+exit_code=2
+$ cd backend && .venv/bin/python -m pytest -q --tb=no
+........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..........EEEEE [ 36%]
+EEFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 72%]
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEF...........FF.....                 [100%]
+=============================== warnings summary ===============================
+../../../..~/Desktop/kate_dev_ai/aidev-batonovvva/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  ~/Desktop/kate_dev_ai/aidev-batonovvva/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../..~/Desktop/kate_dev_ai/aidev-batonovvva/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  ~/Desktop/kate_dev_ai/aidev-batonovvva/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_migrations.py::test_upgrade_constraints_downgrade_and_reupgrade
+FAILED tests/test_infrastructure.py::test_application_denies_unauthenticated_trip_list
+FAILED tests/test_runtime_safety.py::test_busy_port_rejected_before_another_server_can_be_used
+FAILED tests/test_runtime_safety.py::test_reserved_socket_is_owned_until_closed
+ERROR tests/contract/test_auth_api.py::test_register_me_login_logout_and_headers
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-register]
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-login]
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-logout]
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-register]
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-login]
+ERROR tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-logout]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload0]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload1]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload2]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload3]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload4]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload5]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-None]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload0]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload1]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload2]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload3]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload4]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload5]
+ERROR tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-None]
+ERROR tests/contract/test_auth_api.py::test_malformed_json_and_logout_body - ...
+ERROR tests/contract/test_auth_api.py::test_duplicate_normalization_and_identical_invalid_credentials
+ERROR tests/contract/test_auth_api.py::test_expiry_and_rotation_http - sqlalc...
+ERROR tests/contract/test_auth_api.py::test_no_session_me_does_not_require_origin
+ERROR tests/contract/test_auth_api.py::test_http_rollback_sanitizes_internal_error
+ERROR tests/contract/test_auth_api.py::test_concurrent_http_registration - sq...
+ERROR tests/contract/test_auth_api.py::test_password_boundaries_map_to_http_and_no_write[aaaaaaa-400]
+ERROR tests/contract/test_auth_api.py::test_password_boundaries_map_to_http_and_no_write[aaaaaaaa-201]
+ERROR tests/contract/test_auth_api.py::test_password_boundaries_map_to_http_and_no_write[\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642-201]
+ERROR tests/contract/test_auth_api.py::test_password_boundaries_map_to_http_and_no_write[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-400]
+ERROR tests/contract/test_auth_api.py::test_email_boundary_maps_to_http[254-201]
+ERROR tests/contract/test_auth_api.py::test_email_boundary_maps_to_http[255-400]
+ERROR tests/integration/test_auth_repository.py::test_register_login_storage_and_salts
+ERROR tests/integration/test_auth_repository.py::test_duplicate_and_invalid_credentials_do_not_write
+ERROR tests/integration/test_auth_repository.py::test_expiry_boundary_and_no_extension
+ERROR tests/integration/test_auth_repository.py::test_logout_rotation_and_other_device
+ERROR tests/integration/test_auth_repository.py::test_register_rollback_on_session_failure
+ERROR tests/integration/test_auth_repository.py::test_rotation_rollback_on_session_failure
+ERROR tests/integration/test_auth_repository.py::test_real_concurrent_registration
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[register]
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[login]
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[trip_post]
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[trip_patch]
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[event_post]
+ERROR tests/mvp/test_error_encoding.py::test_unknown_surrogate_key_returns_contract_error[event_patch]
+ERROR tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members
+ERROR tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-None]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-https://other.example]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-None]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-https://other.example]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-None]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-https://other.example]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-None]
+ERROR tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-https://other.example]
+ERROR tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-title-POST-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-title-POST-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-title-PATCH-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-title-PATCH-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-destination-POST-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-destination-POST-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-destination-PATCH-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[trips-destination-PATCH-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-title-POST-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-title-POST-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-title-PATCH-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-title-PATCH-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-description-POST-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-description-POST-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-description-PATCH-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-description-PATCH-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-location-POST-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-location-POST-\ud800]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-location-PATCH-\x00]
+ERROR tests/mvp/test_review.py::test_nul_is_validation_error_not_500[events-location-PATCH-\ud800]
+ERROR tests/mvp/test_review.py::test_expired_session_rejected_for_all_trip_operations
+ERROR tests/mvp/test_review.py::test_join_failure_rolls_back_membership - sql...
+ERROR tests/mvp/test_s3.py::test_create_membership_and_one_day - sqlalchemy.e...
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes0-end_date]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes1-start_date]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes2-start_date]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes3-title]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes4-title]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes5-destination]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes6-title]
+ERROR tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes7-organizer_id]
+ERROR tests/mvp/test_s3.py::test_missing_payload_no_creation[payload0] - sqla...
+ERROR tests/mvp/test_s3.py::test_missing_payload_no_creation[None] - sqlalche...
+ERROR tests/mvp/test_s3.py::test_missing_payload_no_creation[payload2] - sqla...
+ERROR tests/mvp/test_s3.py::test_missing_payload_no_creation[payload3] - sqla...
+ERROR tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22 - sqlalc...
+ERROR tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip - sqlalch...
+ERROR tests/mvp/test_s3.py::test_trip_schema_constraints_and_index - sqlalche...
+ERROR tests/mvp/test_s4.py::test_empty_detail_members_and_member_only_list - ...
+ERROR tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes0-title]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes1-event_date]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes2-event_date]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes3-event_time]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes4-event_time]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes5-description]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes6-owner_id]
+ERROR tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes7-location]
+ERROR tests/mvp/test_s4.py::test_location_optional_description_empty_and_bounds
+ERROR tests/mvp/test_s4.py::test_parallel_insert_ids_are_unique - sqlalchemy....
+ERROR tests/mvp/test_s4.py::test_failed_insert_rolls_back_counter - sqlalchem...
+ERROR tests/mvp/test_s4.py::test_a22_reads_after_logout_and_unknown_ids - sql...
+ERROR tests/mvp/test_s5.py::test_preview_no_trip_data_and_hash_only - sqlalch...
+ERROR tests/mvp/test_s5.py::test_join_repeat_members_and_multiple_links - sql...
+ERROR tests/mvp/test_s5.py::test_concurrent_join_one_membership - sqlalchemy....
+ERROR tests/mvp/test_s5.py::test_join_strict_body_and_origin - sqlalchemy.exc...
+ERROR tests/mvp/test_s5.py::test_create_invitation_only_organizer - sqlalchem...
+ERROR tests/mvp/test_s6.py::test_trip_patch_merged_dates_and_participant_refusal
+ERROR tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET--None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET--None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET--None-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/members-None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/members-None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/members-None-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/events-None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/events-None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[GET-/events-None-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/events-payload3-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/events-payload3-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/events-payload3-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/invitations-None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/invitations-None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[POST-/invitations-None-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-revoked]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-guest]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-outsider]
+ERROR tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-revoked]
+ERROR tests/mvp/test_s6.py::test_deleted_trip_all_operations_and_invitations_disappear
+ERROR tests/mvp/test_s6.py::test_wrong_event_trip_and_malformed_id - sqlalche...
+ERROR tests/mvp/test_s6.py::test_delete_races_with_add_without_resurrecting_trip
+4 failed, 50 passed, 2 warnings, 146 errors in 1.48s
+exit_code=1
