@@ -1,0 +1,10 @@
+20.12.2026. Сводка фактического повторного E2E-прогона исполнителя.
+Полные повторяющиеся stack traces не включены, домашний путь заменён на ~.
+
+Running 48 tests using 1 worker
+    Error: browserType.launch: Executable doesn't exist at ~/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+    Error: browserType.launch: Executable doesn't exist at ~/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox
+    Error: browserType.launch: Executable doesn't exist at ~/Library/Caches/ms-playwright/webkit-2388/pw_run.sh
+  48 failed
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test']' returned non-zero exit status 1.
+make: *** [test-e2e] Error 1
