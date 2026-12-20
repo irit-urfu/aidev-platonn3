@@ -1,0 +1,72 @@
+Лог прогона исполнителем, 20.12.2026. Удалены ANSI-цвета, конечные пробелы и абсолютный путь к репозиторию.
+
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-4RMECZJq.js   237.13 kB │ gzip: 73.58 kB
+
+✓ built in 82ms
+backend/.venv/bin/python scripts/e2e.py
+
+Running 48 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (756ms)
+  ✓   2 [chromium] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (556ms)
+  ✓   3 [chromium] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (190ms)
+  ✓   4 [chromium] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (507ms)
+  ✓   5 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (768ms)
+  ✓   6 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (898ms)
+  ✓   7 [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (930ms)
+  ✓   8 [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (128ms)
+  ✓   9 [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (405ms)
+  ✓  10 [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (412ms)
+  ✓  11 [chromium] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (418ms)
+  ✓  12 [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (420ms)
+  ✓  13 [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (538ms)
+  ✓  14 [chromium] › tests/e2e/trip-search.spec.ts:5:1 › trip search filters by title or destination, restores the list and opens a result (311ms)
+  ✓  15 [chromium] › tests/e2e/trip-search.spec.ts:88:1 › trip search preserves the empty state and the load error recovery (220ms)
+  ✓  16 [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (379ms)
+  ✓  17 [firefox] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (1.7s)
+  ✓  18 [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (710ms)
+  ✓  19 [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (352ms)
+  ✓  20 [firefox] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (570ms)
+  ✓  21 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.2s)
+  ✓  22 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.4s)
+  ✓  23 [firefox] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (1.6s)
+  ✓  24 [firefox] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (258ms)
+  ✓  25 [firefox] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (508ms)
+  ✓  26 [firefox] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (659ms)
+  ✓  27 [firefox] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (548ms)
+  ✓  28 [firefox] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (533ms)
+  ✓  29 [firefox] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (707ms)
+  ✓  30 [firefox] › tests/e2e/trip-search.spec.ts:5:1 › trip search filters by title or destination, restores the list and opens a result (420ms)
+  ✓  31 [firefox] › tests/e2e/trip-search.spec.ts:88:1 › trip search preserves the empty state and the load error recovery (334ms)
+  ✓  32 [firefox] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (883ms)
+  ✓  33 [webkit] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (1.3s)
+  ✓  34 [webkit] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (700ms)
+  ✓  35 [webkit] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (383ms)
+  ✓  36 [webkit] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (579ms)
+  ✓  37 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.2s)
+  ✓  38 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.5s)
+  ✓  39 [webkit] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (1.3s)
+  ✓  40 [webkit] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (239ms)
+  ✓  41 [webkit] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (513ms)
+  ✓  42 [webkit] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (520ms)
+  ✓  43 [webkit] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (559ms)
+  ✓  44 [webkit] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (527ms)
+  ✓  45 [webkit] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (671ms)
+  ✓  46 [webkit] › tests/e2e/trip-search.spec.ts:5:1 › trip search filters by title or destination, restores the list and opens a result (398ms)
+  ✓  47 [webkit] › tests/e2e/trip-search.spec.ts:88:1 › trip search preserves the empty state and the load error recovery (337ms)
+  ✓  48 [webkit] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (500ms)
+
+  48 passed (42.0s)
+WARNING: macOS restricted cleanup of temporary browser app-data; directory remains in system temp, no permission changes attempted
