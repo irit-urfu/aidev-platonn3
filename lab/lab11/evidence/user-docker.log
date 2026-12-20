@@ -1,0 +1,7 @@
+Лог прогона исполнителем, 20.12.2026. Удалены ANSI-цвета, конечные пробелы и абсолютный путь к репозиторию.
+
+docker compose up -d --wait db
+ Container travelmate-lab9-db-1 Starting
+ Container travelmate-lab9-db-1 Started
+ Container travelmate-lab9-db-1 Waiting
+ Container travelmate-lab9-db-1 Healthy
