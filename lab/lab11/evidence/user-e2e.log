@@ -1,0 +1,32 @@
+Лог прогона исполнителем, 20.12.2026. Удалены ANSI-цвета, конечные пробелы и абсолютный путь к репозиторию.
+
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-4RMECZJq.js   237.13 kB │ gzip: 73.58 kB
+
+✓ built in 64ms
+backend/.venv/bin/python scripts/e2e.py
+Traceback (most recent call last):
+  File "./scripts/e2e.py", line 11, in <module>
+    with local_server("serve_built.py", 8000, arguments=("--test",)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "./scripts/local_runtime.py", line 33, in local_server
+    listener = reserve_listener(
+               ^^^^^^^^^^^^^^^^^
+  File "./scripts/local_runtime.py", line 21, in reserve_listener
+    listener.bind(("127.0.0.1", port))
+OSError: [Errno 48] Address already in use
+make: *** [test-e2e] Error 1
