@@ -49,6 +49,7 @@
     "backend/web/templates/idea_list.html",
     "docs/api.md",
     "docs/testing.md",
+    "lab/lab12/evidence/gates.md",
     "lab/lab12/evidence/green.txt",
     "lab/lab12/evidence/recheck.txt",
     "lab/lab12/evidence/red.txt",
