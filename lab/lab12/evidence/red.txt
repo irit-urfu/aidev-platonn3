@@ -1,0 +1,1089 @@
+Base 767150d
+Command: test -f backend/web/settings.py && test -d acceptance_tests && TPS_TEST_DB="$PWD/lab12.sqlite3" PYTHONDONTWRITEBYTECODE=1 $REPO/.venv/bin/python -m unittest discover -s acceptance_tests -v
+Exit: 1
+test_all_filters_intersect_and_search_matches_title_ignoring_case (test_lab12_idea_count.IdeaCountTests.test_all_filters_intersect_and_search_matches_title_ignoring_case) ... FAIL
+test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) ...
+  test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='q') ... FAIL
+  test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='destination') ... FAIL
+  test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='season') ... FAIL
+  test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='max_days') ... FAIL
+  test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='theme') ... FAIL
+test_empty_result_shows_zero_before_existing_message (test_lab12_idea_count.IdeaCountTests.test_empty_result_shows_zero_before_existing_message) ... FAIL
+test_guest_sees_all_published_ideas_in_catalog_order (test_lab12_idea_count.IdeaCountTests.test_guest_sees_all_published_ideas_in_catalog_order) ... FAIL
+test_invalid_max_days_returns_400_without_count (test_lab12_idea_count.IdeaCountTests.test_invalid_max_days_returns_400_without_count) ... ok
+test_json_preserves_catalog_keys_and_filtered_idea_order (test_lab12_idea_count.IdeaCountTests.test_json_preserves_catalog_keys_and_filtered_idea_order) ... ok
+test_read_error_returns_503_without_count (test_lab12_idea_count.IdeaCountTests.test_read_error_returns_503_without_count) ... ok
+test_reset_link_restores_all_published_ideas (test_lab12_idea_count.IdeaCountTests.test_reset_link_restores_all_published_ideas) ... FAIL
+test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) ...
+  test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.DRAFT) ... FAIL
+  test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.WITHDRAWN) ... FAIL
+  test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.BLOCKED) ... FAIL
+
+======================================================================
+FAIL: test_all_filters_intersect_and_search_matches_title_ignoring_case (test_lab12_idea_count.IdeaCountTests.test_all_filters_intersect_and_search_matches_title_ignoring_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 196, in test_all_filters_intersect_and_search_matches_title_ignoring_case
+    self.assert_catalog(page, [self.first, self.second])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='q')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 210, in test_each_filter_excludes_its_own_nonmatching_idea
+    self.assert_catalog(
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      По берегу реки
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-23
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='destination')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 210, in test_each_filter_excludes_its_own_nonmatching_idea
+    self.assert_catalog(
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Музеи старого города
+      Псков · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-22
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='season')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 210, in test_each_filter_excludes_its_own_nonmatching_idea
+    self.assert_catalog(
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Зима в старом городе
+      Казань · Дней: 3 · Зима · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-21
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='max_days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 210, in test_each_filter_excludes_its_own_nonmatching_idea
+    self.assert_catalog(
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Улицы старого города
+      Казань · Дней: 4 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-20
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_each_filter_excludes_its_own_nonmatching_idea (test_lab12_idea_count.IdeaCountTests.test_each_filter_excludes_its_own_nonmatching_idea) (omitted_filter='theme')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 210, in test_each_filter_excludes_its_own_nonmatching_idea
+    self.assert_catalog(
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Кухня старого города
+      Казань · Дней: 3 · Лето · Гастрономия
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-19
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_empty_result_shows_zero_before_existing_message (test_lab12_idea_count.IdeaCountTests.test_empty_result_shows_zero_before_existing_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 216, in test_empty_result_shows_zero_before_existing_message
+    self.assert_catalog(page, [])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+    Идей пока нет. Измените фильтры или загляните позже.
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_guest_sees_all_published_ideas_in_catalog_order (test_lab12_idea_count.IdeaCountTests.test_guest_sees_all_published_ideas_in_catalog_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 192, in test_guest_sees_all_published_ideas_in_catalog_order
+    self.assert_catalog(self.get_catalog(), self.published)
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      По берегу реки
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-23
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Музеи старого города
+      Псков · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-22
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Зима в старом городе
+      Казань · Дней: 3 · Зима · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-21
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Улицы старого города
+      Казань · Дней: 4 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-20
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Кухня старого города
+      Казань · Дней: 3 · Лето · Гастрономия
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-19
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_reset_link_restores_all_published_ideas (test_lab12_idea_count.IdeaCountTests.test_reset_link_restores_all_published_ideas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 231, in test_reset_link_restores_all_published_ideas
+    self.assert_catalog(page, [self.first, self.second])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+
+
+      Прогулка по Старому городу
+      Казань · Дней: 3 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-25
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+      Вдоль стен старого города
+      Казань · Дней: 2 · Лето · История
+      Анна · Автор без отметки проверенного гида
+Обновлено 2026-12-24
+
+       · Бюджет ориентировочный
+Цены и наличие проверяются при поиске
+
+      Читать
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.DRAFT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 226, in test_search_matching_only_closed_ideas_shows_zero
+    self.assert_catalog(page, [])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+    Идей пока нет. Измените фильтры или загляните позже.
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.WITHDRAWN)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 226, in test_search_matching_only_closed_ideas_shows_zero
+    self.assert_catalog(page, [])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+    Идей пока нет. Измените фильтры или загляните позже.
+
+
+
+
+
+
+
+
+
+
+
+======================================================================
+FAIL: test_search_matching_only_closed_ideas_shows_zero (test_lab12_idea_count.IdeaCountTests.test_search_matching_only_closed_ideas_shows_zero) (status=Idea.Status.BLOCKED)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 226, in test_search_matching_only_closed_ideas_shows_zero
+    self.assert_catalog(page, [])
+  File "/private<скрыто>/acceptance_tests/test_lab12_idea_count.py", line 175, in assert_catalog
+    self.assertEqual(len(counts), 1, page.text)
+AssertionError: 0 != 1 :
+
+
+
+
+  Идеи · TPS
+
+
+
+
+    TPS
+    Авиа
+    Отели
+    Поезда и автобусы
+    Туры
+    Экскурсии
+    Идеи
+    Мои заказы
+
+
+  Идеи
+  Мои идеи
+
+
+
+        Название:
+
+        Направление:
+
+        Сезон:
+
+        Длительность до, дней:
+
+        Тематика:
+
+
+
+      Применить
+      Сбросить фильтры
+
+
+
+
+
+    Идей пока нет. Измените фильтры или загляните позже.
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.246s
+
+FAILED (failures=12)

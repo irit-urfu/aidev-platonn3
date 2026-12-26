@@ -52,3 +52,15 @@ PY
 Команда `python3 M/checks/run.py next W --stage after-a --repo . --base 767150d` сначала вернула 1: «conflicts: В conflicts.md нет карточек дыр». Записано решение по расхождению с Э-10 в К-1. Повторный запуск — 0, «Проверки пройдены».
 
 Для отдельного PR методики подготовлен коммит 0abacf1 от d97cc6a. Шаблон scale-record.md теперь содержит восемь вопросов в порядке METHOD, формат ответов и путь change.md. Сравнение строк с METHOD — 8 из 8, проверка ссылок — 95 файлов, git diff --check — чисто. Все три проверки завершились с кодом 0. Отправка в Den-box отклонена (403, git 128). Для форка нужен вход на GitHub.
+
+Форк создан в Safari, ветка docs/align-scale-record отправлена через Git, открыт [PR №22](https://github.com/Den-box/agent-development-method/pull/22).
+
+## RED
+
+Документация перед тестами — af15ae3. Отдельная сессия Codex 01a2b140-cca9-79a3-89eb-c77620819de1, 07:29:06–07:29:41 UTC. [Промпт](evidence/tester-prompt.txt) передан через stdin в `codex exec --skip-git-repo-check --sandbox read-only --no-subagents --json -o W/tests/test_lab12_idea_count.py -` из W/tests. Исходники в сессию не передавались. Сессия завершилась с кодом 0, локальный экспорт телеметрии выдал ConnectionRefused. По событию turn.completed — 22 186 входных токенов, из них 12 160 кэшированных, 2 212 выходных. Расход основной сессии пока недоступен.
+
+Манифест создан командой `python3 M/scripts/check_test_tree.py snapshot W/tests W/manifest.json`, затем проверен через `python3 M/scripts/check_test_tree.py check W/tests W/manifest.json`. Обе команды вернули 0. [Манифест](evidence/test-manifest.json) скопирован также в W/test-manifest.json для ворот.
+
+`python3 M/checks/test_runner.py --repo . --base 767150d --tests W/tests --command '<команда из red.txt>' --out W/evidence.json` вернул 1. В [протоколе](evidence/red.txt) REPO — абсолютный путь к проекту. На временной копии исходного коммита выполнено 9 тестов, 12 падений с учётом подслучаев. Во всех 12 проверках найдено 0 строк счётчика вместо одной. Проверки JSON, 400 и 503 прошли. Ошибок запуска нет.
+
+Первый git diff --cached --check выявил пробелы в конце строк HTML в протоколе. Убраны только хвостовые пробелы и пустые строки в конце опубликованного лога. Исходный вывод сохранён в W/evidence.json.
