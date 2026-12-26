@@ -1,0 +1,56 @@
+{
+  "version": "0.6.0",
+  "commit": "b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72",
+  "route": "pipelines/change.md",
+  "answers": [
+    {
+      "question": "1",
+      "answer": "no",
+      "evidence": "С-4.1 в docs/product.md уже описывает поиск гостем. Цель остаётся прежней."
+    },
+    {
+      "question": "2",
+      "answer": "yes",
+      "evidence": "Э-10 в docs/design.md описывает список и пустую выдачу. Предлагается добавить текст с числом."
+    },
+    {
+      "question": "3",
+      "answer": "no",
+      "evidence": "FR-050 и T-014 сохраняют правила отбора. Число равно длине списка, без изменения бизнес-правил."
+    },
+    {
+      "question": "4",
+      "answer": "no",
+      "evidence": "docs/api.md и idea_views.respond: JSON и параметры GET прежние. Разметка HTML меняется, публичный программный контракт прежний."
+    },
+    {
+      "question": "5",
+      "answer": "yes",
+      "evidence": "backend/web/ideas.py idea_catalogue: уже отобранные публичные карточки дополнительно используются для вывода количества."
+    },
+    {
+      "question": "6",
+      "answer": "no",
+      "evidence": "idea_views.idea_list обрабатывает GET, без записи и расширения доступа. Тестовая SQLite."
+    },
+    {
+      "question": "7",
+      "answer": "no",
+      "evidence": "docs/spec.md NFR-001 и 016, 020, 021 действуют как прежде. Дополнительных запросов к БД нет."
+    },
+    {
+      "question": "8",
+      "answer": "no",
+      "evidence": "requirements-web.txt и README.md: прежние Python 3.12, Django 5.2.20, команды запуска и схема."
+    }
+  ],
+  "files": [
+    "backend/web/templates/idea_list.html",
+    "backend/tests/test_lab12_idea_count.py",
+    "tasks/T-015.md",
+    "docs/api.md",
+    "docs/testing.md",
+    "lab/lab12/impact.json",
+    "lab/lab12/report.md"
+  ]
+}
